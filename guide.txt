@@ -1,0 +1,140 @@
+================================
+LANGCHAIN RAG PROJECT - SETUP GUIDE
+================================
+
+PROJECT OVERVIEW:
+This project demonstrates a Retrieval-Augmented Generation (RAG) system using LangChain.
+It includes:
+  - Document Loaders (Text, PDF, Web)
+  - Splitters (Character, Language-aware, Recursive, Semantic)
+  - Parsers (JSON, Pydantic, String, Structured Output)
+  - A Chatbot using YouTube transcripts
+
+================================
+STEP 1: CREATE VIRTUAL ENVIRONMENT
+================================
+
+Windows (PowerShell):
+    python -m venv venv
+
+Windows (Command Prompt):
+    python -m venv venv
+
+================================
+STEP 2: ACTIVATE VIRTUAL ENVIRONMENT
+================================
+
+Windows (PowerShell):
+    .\venv\Scripts\Activate.ps1
+
+Windows (Command Prompt):
+    venv\Scripts\activate.bat
+
+Note: If you encounter execution policy error in PowerShell, run:
+    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+================================
+STEP 3: INSTALL DEPENDENCIES
+================================
+
+Install all required packages:
+    pip install -r requirements.txt
+
+Verify installation:
+    pip list
+
+================================
+STEP 4: SETUP ENVIRONMENT VARIABLES
+================================
+
+Create a .env file in the root directory with your API keys:
+    GROQ_API_KEY=your_groq_api_key_here
+    HUGGINGFACEHUB_API_TOKEN=your_huggingface_token_here
+
+Get API Keys from:
+    - Groq: https://console.groq.com/
+    - Hugging Face: https://huggingface.co/settings/tokens
+
+================================
+STEP 5: RUN THE PROJECT
+================================
+
+Ensure virtual environment is activated (you should see (venv) in terminal)
+
+Run individual modules:
+    python Chatbot/chatbot.py
+    python Loaders/textLoader.py
+    python Loaders/webBaseLoader.py
+    python Parser/pydanticparser.py
+    python Splitter/langSplitter.py
+
+================================
+STEP 6: DEACTIVATE VIRTUAL ENVIRONMENT
+================================
+
+When finished, deactivate the virtual environment:
+    deactivate
+
+================================
+PROJECT STRUCTURE
+================================
+
+Chatbot/
+    - chatbot.py: YouTube Q&A system using RAG
+
+Loaders/
+    - textLoader.py: Load text and PDF documents
+    - webBaseLoader.py: Load content from web URLs
+
+Parser/
+    - pydanticparser.py: Parse output into Pydantic models
+    - jsonoutputparser.py: Parse output into JSON format
+    - strOutputParser.py: Parse output as strings
+    - structuredOutputParser.py: Parse structured output
+    - conditionalChain.py: Conditional chain logic
+    - seqChain.py: Sequential chain logic
+
+Splitter/
+    - characterSplitter.py: Split text by characters
+    - langSplitter.py: Language-aware text splitting
+    - recursivesplitter.py: Recursive text splitting
+    - semanticSplitter.py: Semantic-aware text splitting
+
+================================
+TROUBLESHOOTING
+================================
+
+Issue: ModuleNotFoundError
+Solution: Ensure virtual environment is activated and all dependencies are installed
+    pip install -r requirements.txt
+
+Issue: API Key errors
+Solution: Check .env file and ensure API keys are correctly set
+    - Verify keys are not quoted unnecessarily
+    - Ensure .env file is in the root directory
+
+Issue: FAISS not working
+Solution: Try installing FAISS with GPU support (optional):
+    pip install faiss-gpu
+
+Issue: PowerShell execution policy error
+Solution: Allow script execution
+    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+================================
+USEFUL COMMANDS
+================================
+
+Freeze current environment:
+    pip freeze > requirements.txt
+
+Update all packages:
+    pip install --upgrade -r requirements.txt
+
+Check Python version:
+    python --version
+
+List installed packages:
+    pip list
+
+================================
